@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I HAVE SPU | Ultimate Gaming Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Kanit:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #050505; color: #ffffff; font-family: 'Kanit', sans-serif; overflow-x: hidden; }
+        .font-cyber { font-family: 'Orbitron', sans-serif; }
+        .neon-border { box-shadow: 0 0 10px #00f2ff, inset 0 0 5px #00f2ff; border: 1px solid #00f2ff; }
+        .neon-text { text-shadow: 0 0 10px #00f2ff; }
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .product-card { transition: all 0.5s ease; }
+        .product-card:hover { transform: translateY(-10px); border-color: #ff00cc; box-shadow: 0 0 20px rgba(255, 0, 204, 0.4); }
+        
+        /* Sidebar Cart */
+        #cart-sidebar { transform: translateX(100%); transition: transform 0.3s ease-in-out; z-index: 1001; }
+        #cart-sidebar.open { transform: translateX(0); }
+        
+        /* Floating LINE Button - แก้ไขตำแหน่งและขนาดไม่ให้ทับปุ่ม Checkout */
+        .float-chat { 
+            position: fixed; 
+            bottom: 30px; 
+            right: 30px; 
+            z-index: 100; 
+            transition: all 0.3s; 
+            width: 80px; 
+            height: 80px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .float-chat:hover { transform: scale(1.1) rotate(5deg); }
+        
+        .hidden-item { display: none !important; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+
+    <nav class="flex justify-between items-center p-6 bg-black/50 sticky top-0 z-50 backdrop-blur-md border-b border-white/10">
+        <a href="#" class="flex items-center gap-4 group">
+            <img src="ihavespu.png" alt="Logo" class="h-10 w-auto group-hover:rotate-12 transition">
+            <div class="text-2xl font-bold font-cyber tracking-widest neon-text">I HAVE<span class="text-fuchsia-600"> SPU</span></div>
+        </a>
+        <div class="flex items-center space-x-6">
+            <div class="hidden md:flex space-x-6 text-sm tracking-widest font-cyber">
+                <a href="#" class="hover:text-cyan-400">HOME</a>
+                <a href="#shop-section" class="hover:text-cyan-400">STORE</a>
+                <a href="#faq-section" class="hover:text-cyan-400 text-xs">POLICY</a>
+            </div>
+            <div class="flex items-center bg-white/10 rounded-full px-2 py-1 text-[10px] font-cyber border border-white/20">
+                <button onclick="changeLang('th')" id="lang-th" class="px-2 text-cyan-400">TH</button>
+                <span class="text-gray-600">|</span>
+                <button onclick="changeLang('en')" id="lang-en" class="px-2 hover:text-cyan-400">EN</button>
+            </div>
+            <button onclick="toggleCart()" class="relative p-2 hover:text-fuchsia-500">
+                <span class="text-2xl">🛒</span>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-fuchsia-600 text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="max-w-7xl mx-auto px-6 pt-10">
+        <div class="w-full h-44 md:h-80 rounded-[2rem] overflow-hidden relative border border-fuchsia-500/30 group">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700">
+            <div class="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent flex items-center p-12">
+                <div>
+                    <span class="bg-fuchsia-600 text-[10px] px-4 py-1 rounded-full font-bold font-cyber tracking-widest">OFFICIAL PROMO</span>
+                    <h2 class="text-4xl md:text-6xl font-cyber font-bold mt-4 neon-text italic">UP TO 30% OFF</h2>
+                    <p class="text-cyan-400 mt-2 font-cyber tracking-[0.3em] uppercase text-sm">Build your dream setup today</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <header class="text-center pt-20">
+        <h1 id="hero-title" class="text-5xl md:text-8xl font-cyber font-bold mb-4 tracking-tighter italic">LEVEL UP <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-600">YOUR GAME</span></h1>
+        <p id="hero-desc" class="text-gray-400 text-lg max-w-2xl mx-auto mb-10 italic">คัดสรรอุปกรณ์เกียร์ระดับโปร เพื่อชัยชนะที่คุณกำหนดได้เอง</p>
+    </header>
+
+    <main id="shop-section" class="max-w-7xl mx-auto px-6 py-10">
+        <div class="flex flex-wrap gap-4 mb-16 justify-center">
+            <button onclick="filterProduct('all')" class="filter-btn px-8 py-2 bg-fuchsia-600 rounded-full font-cyber text-[10px] tracking-widest transition-all">ALL GEARS</button>
+            <button onclick="filterProduct('keyboard')" class="filter-btn px-8 py-2 glass-card hover:border-cyan-400 rounded-full font-cyber text-[10px] tracking-widest transition-all">KEYBOARDS</button>
+            <button onclick="filterProduct('mouse')" class="filter-btn px-8 py-2 glass-card hover:border-cyan-400 rounded-full font-cyber text-[10px] tracking-widest transition-all">MICE</button>
+            <button onclick="filterProduct('audio')" class="filter-btn px-8 py-2 glass-card hover:border-cyan-400 rounded-full font-cyber text-[10px] tracking-widest transition-all">AUDIO</button>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="product-card glass-card p-5 rounded-2xl group relative" data-category="keyboard">
+                <span class="absolute top-4 left-4 bg-fuchsia-600 text-[10px] px-2 py-0.5 rounded font-bold z-10">HOT</span>
+                <div class="h-44 bg-gray-800 rounded-xl mb-4 overflow-hidden">
+                    <img src="https://mercular.s3.ap-southeast-1.amazonaws.com/images/products/2021/11/Product/logitech-g-pro-mechanical-gaming-keyboard-en-th-01.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <h3 class="text-sm font-bold mb-1 uppercase tracking-wide">Mechanical Keyboard Pro</h3>
+                <p class="text-gray-500 text-[10px] mb-4 italic">Blue Switch | RGB Per-key</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-lg font-cyber text-cyan-400 italic">฿3,500</span>
+                    <button onclick="addToCart('Mechanical Keyboard Pro', 3500)" class="bg-white text-black px-4 py-2 rounded-lg font-bold text-[10px] hover:bg-fuchsia-600 hover:text-white transition uppercase">ADD</button>
+                </div>
+            </div>
+
+            <div class="product-card glass-card p-5 rounded-2xl group relative border-fuchsia-500/50" data-category="mouse">
+                <div class="h-44 bg-gray-800 rounded-xl mb-4 overflow-hidden">
+                    <img src="https://www.wepc.com/wp-content/uploads/2024/08/Streamplify-11-of-26.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <h3 class="text-sm font-bold mb-1 uppercase tracking-wide">ELITE WIRELESS MOUSE</h3>
+                <p class="text-gray-500 text-[10px] mb-4 italic">26K DPI | Lightweight 58g</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-lg font-cyber text-cyan-400 italic">฿2,900</span>
+                    <button onclick="addToCart('Elite Wireless Mouse', 2900)" class="bg-white text-black px-4 py-2 rounded-lg font-bold text-[10px] hover:bg-fuchsia-600 hover:text-white transition uppercase">ADD</button>
+                </div>
+            </div>
+
+            <div class="product-card glass-card p-5 rounded-2xl group" data-category="audio">
+                <div class="h-44 bg-gray-800 rounded-xl mb-4 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <h3 class="text-sm font-bold mb-1 uppercase tracking-wide">Sonic 7.1 Surround</h3>
+                <p class="text-gray-500 text-[10px] mb-4 italic">Spatial Audio | Noise Cancelling</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-lg font-cyber text-cyan-400 italic">฿4,200</span>
+                    <button onclick="addToCart('Sonic 7.1 Surround', 4200)" class="bg-white text-black px-4 py-2 rounded-lg font-bold text-[10px] hover:bg-fuchsia-600 hover:text-white transition uppercase">ADD</button>
+                </div>
+            </div>
+
+            <div class="product-card glass-card p-5 rounded-2xl group" data-category="other">
+                <div class="h-44 bg-gray-800 rounded-xl mb-4 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <h3 class="text-sm font-bold mb-1 uppercase tracking-wide">Cyber Mouse Pad XL</h3>
+                <p class="text-gray-500 text-[10px] mb-4 italic">900x400mm | RGB Edge</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-lg font-cyber text-cyan-400 italic">฿1,200</span>
+                    <button onclick="addToCart('Cyber Mouse Pad XL', 1200)" class="bg-white text-black px-4 py-2 rounded-lg font-bold text-[10px] hover:bg-fuchsia-600 hover:text-white transition uppercase">ADD</button>
+                </div>
+            </div>
+
+            <div class="product-card glass-card p-5 rounded-2xl group" data-category="audio">
+                <div class="h-44 bg-gray-800 rounded-xl mb-4 overflow-hidden">
+                    <img src="https://www.wepc.com/wp-content/uploads/2024/08/Streamplify-11-of-26.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <h3 class="text-sm font-bold mb-1 uppercase tracking-wide">Streaming Mic Pro</h3>
+                <p class="text-gray-500 text-[10px] mb-4 italic">USB-C | Studio Grade</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-lg font-cyber text-cyan-400 italic">฿5,500</span>
+                    <button onclick="addToCart('Streaming Mic Pro', 5500)" class="bg-white text-black px-4 py-2 rounded-lg font-bold text-[10px] hover:bg-fuchsia-600 hover:text-white transition uppercase">ADD</button>
+                </div>
+            </div>
+
+            <div class="product-card glass-card p-5 rounded-2xl group" data-category="other">
+                <div class="h-44 bg-gray-800 rounded-xl mb-4 overflow-hidden">
+                    <img src="https://www.siig.com/pub/media/catalog/product/cache/ecd051e9670bd57df35c8f0b122d8aea/c/e/ce-mt2z11-s1__v2_01.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <h3 class="text-sm font-bold mb-1 uppercase tracking-wide">Monitor Arm Single</h3>
+                <p class="text-gray-500 text-[10px] mb-4 italic">Gas Spring | 32" Support</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-lg font-cyber text-cyan-400 italic">฿1,800</span>
+                    <button onclick="addToCart('Monitor Arm Single', 1800)" class="bg-white text-black px-4 py-2 rounded-lg font-bold text-[10px] hover:bg-fuchsia-600 hover:text-white transition uppercase">ADD</button>
+                </div>
+            </div>
+
+            <div class="product-card glass-card p-5 rounded-2xl group" data-category="other">
+                <div class="h-44 bg-gray-800 rounded-xl mb-4 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1610041321327-b794c052db27?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <h3 class="text-sm font-bold mb-1 uppercase tracking-wide">Gaming Chair Neo</h3>
+                <p class="text-gray-500 text-[10px] mb-4 italic">PU Leather | 180° Recline</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-lg font-cyber text-cyan-400 italic">฿7,900</span>
+                    <button onclick="addToCart('Gaming Chair Neo', 7900)" class="bg-white text-black px-4 py-2 rounded-lg font-bold text-[10px] hover:bg-fuchsia-600 hover:text-white transition uppercase">ADD</button>
+                </div>
+            </div>
+
+            <div class="product-card glass-card p-5 rounded-2xl group" data-category="other">
+                <div class="h-44 bg-gray-800 rounded-xl mb-4 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <h3 class="text-sm font-bold mb-1 uppercase tracking-wide">4K Gaming Monitor</h3>
+                <p class="text-gray-500 text-[10px] mb-4 italic">144Hz | 1ms Response</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-lg font-cyber text-cyan-400 italic">฿12,500</span>
+                    <button onclick="addToCart('4K Gaming Monitor', 12500)" class="bg-white text-black px-4 py-2 rounded-lg font-bold text-[10px] hover:bg-fuchsia-600 hover:text-white transition uppercase">ADD</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section id="faq-section" class="max-w-4xl mx-auto px-6 py-20 border-t border-white/10 text-center">
+        <h2 id="policy-title" class="text-3xl font-cyber mb-10 neon-text italic uppercase">Shop Policy</h2>
+        <div class="space-y-4 text-left">
+            <div class="glass-card p-6 rounded-2xl border-l-4 border-cyan-400">
+                <h3 class="font-bold text-cyan-400 mb-2 font-cyber text-xs">WARRANTY</h3>
+                <p class="text-sm text-gray-400">สินค้าทุกชิ้นรับประกันศูนย์ไทย 1-3 ปี หากพบปัญหาภายใน 7 วัน เปลี่ยนตัวใหม่ทันที</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border-l-4 border-fuchsia-600">
+                <h3 class="font-bold text-fuchsia-600 mb-2 font-cyber text-xs">SHIPPING</h3>
+                <p class="text-sm text-gray-400">จัดส่งฟรีทั่วประเทศ เมื่อมียอดสั่งซื้อ 2,000 บาทขึ้นไป ระยะเวลาจัดส่ง 1-3 วันทำการ</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black py-10 border-t border-white/10 text-center">
+        <div class="text-xl font-cyber neon-text mb-4 uppercase italic">I HAVE <span class="text-fuchsia-600">SPU</span></div>
+        <p class="text-gray-500 text-[10px] font-cyber tracking-widest">© 2024 I HAVE SPU. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <a href="https://line.me/ti/p/A8znMX7QdZ" target="_blank" class="float-chat bg-fuchsia-600 rounded-full shadow-[0_0_30px_rgba(255,0,204,0.6)] border-2 border-white/30">
+        <span class="text-2xl">💬</span>
+        <span class="text-[10px] font-bold text-white uppercase tracking-tighter">LINE</span>
+    </a>
+
+    <div id="cart-sidebar" class="fixed top-0 right-0 w-full md:w-96 h-full bg-[#0a0a0a] border-l border-white/10 shadow-2xl p-6 flex flex-col">
+        <div class="flex justify-between items-center mb-8 border-b border-white/10 pb-4">
+            <h2 class="text-2xl font-cyber neon-text italic uppercase">Your Cart</h2>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-white text-3xl font-bold">&times;</button>
+        </div>
+        <div id="cart-items-list" class="flex-grow overflow-y-auto space-y-4 pr-2"></div>
+        <div class="mt-6 pt-6 border-t border-white/10">
+            <div class="flex justify-between text-xl font-cyber mb-6 italic uppercase">
+                <span>Total:</span>
+                <span id="total-price" class="text-fuchsia-500 font-bold">฿0</span>
+            </div>
+            <button onclick="showCheckout()" class="w-full neon-border py-4 font-cyber tracking-[0.2em] hover:bg-cyan-400 hover:text-black transition duration-300 uppercase font-bold text-sm bg-black/40">
+                Checkout Now
+            </button>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="fixed inset-0 z-[2000] hidden flex items-center justify-center p-4 bg-black/95 backdrop-blur-xl">
+        <div class="glass-card w-full max-w-2xl rounded-[2.5rem] p-8 md:p-12 relative border-fuchsia-500/50 shadow-[0_0_50px_rgba(255,0,204,0.3)]">
+            <button onclick="closeCheckout()" class="absolute top-6 right-8 text-3xl text-gray-500 hover:text-white">&times;</button>
+            <h2 class="text-3xl font-cyber neon-text mb-8 italic uppercase text-center">Checkout Summary</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="space-y-4">
+                    <h3 class="font-cyber text-[10px] text-cyan-400 mb-4 tracking-widest uppercase">Order Details</h3>
+                    <div id="checkout-modal-list" class="max-h-60 overflow-y-auto pr-2 space-y-3"></div>
+                    <div class="pt-4 border-t border-white/10 flex justify-between items-center font-cyber">
+                        <span class="text-sm">TOTAL</span>
+                        <span id="checkout-modal-total" class="text-xl text-fuchsia-500 font-bold">฿0</span>
+                    </div>
+                </div>
+                <div class="text-center bg-white/5 p-6 rounded-3xl border border-white/10">
+                    <h3 class="font-cyber text-[10px] text-gray-400 mb-4 tracking-widest uppercase">Scan to Pay</h3>
+                    <div class="bg-white p-3 rounded-2xl inline-block mb-4">
+                        <img id="qr-image" src="" alt="QR Code" class="w-32 h-32">
+                    </div>
+                    <p class="text-[10px] text-gray-500 italic mb-6 leading-relaxed">PromptPay: 081-234-5678<br>(บริษัท ไอแฮฟ เอสพียู จำกัด)</p>
+                    <button onclick="confirmPayment()" class="w-full bg-cyan-500 text-black py-3 rounded-xl font-cyber font-bold text-[10px] hover:bg-fuchsia-600 hover:text-white transition-all uppercase tracking-[0.2em]">Confirm & Send Slip</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language Switcher
+        function changeLang(lang) {
+            const title = document.getElementById('hero-title');
+            const desc = document.getElementById('hero-desc');
+            const policy = document.getElementById('policy-title');
+            document.getElementById('lang-th').classList.toggle('text-cyan-400', lang === 'th');
+            document.getElementById('lang-en').classList.toggle('text-cyan-400', lang === 'en');
+            if(lang === 'en') {
+                title.innerHTML = 'GEAR UP <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-600">FOR VICTORY</span>';
+                desc.innerText = 'Premium gaming gear curated for your ultimate performance.';
+                policy.innerText = 'OUR POLICY';
+            } else {
+                title.innerHTML = 'LEVEL UP <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-600">YOUR GAME</span>';
+                desc.innerText = 'คัดสรรอุปกรณ์เกียร์ระดับโปร เพื่อชัยชนะที่คุณกำหนดได้เอง';
+                policy.innerText = 'SHOP POLICY';
+            }
+        }
+
+        // Filter Logic
+        function filterProduct(category) {
+            const items = document.querySelectorAll('.product-card');
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(btn => { btn.classList.remove('bg-fuchsia-600'); btn.classList.add('glass-card'); });
+            event.currentTarget.classList.add('bg-fuchsia-600');
+            event.currentTarget.classList.remove('glass-card');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) { item.classList.remove('hidden-item'); } 
+                else { item.classList.add('hidden-item'); }
+            });
+        }
+
+        // Cart Logic
+        let cart = [];
+        function toggleCart() { document.getElementById('cart-sidebar').classList.toggle('open'); }
+        
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            if(!document.getElementById('cart-sidebar').classList.contains('open')) toggleCart();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cart-items-list');
+            document.getElementById('cart-count').innerText = cart.length;
+            let total = 0;
+            list.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `<div class="flex justify-between items-center bg-white/5 p-4 rounded-xl border border-white/5">
+                    <div><p class="text-xs font-bold uppercase tracking-tight">${item.name}</p><p class="text-cyan-400 text-[10px] font-cyber">฿${item.price.toLocaleString()}</p></div>
+                    <button onclick="removeFromCart(${index})" class="text-gray-600 hover:text-red-500 transition px-2 text-xl">×</button>
+                </div>`;
+            }).join('');
+            document.getElementById('total-price').innerText = `฿${total.toLocaleString()}`;
+        }
+
+        function removeFromCart(index) { cart.splice(index, 1); updateCartUI(); }
+
+        // Checkout Logic
+        function showCheckout() {
+            if (cart.length === 0) return alert("ตะกร้ายังว่างอยู่นะครับ!");
+            const modalList = document.getElementById('checkout-modal-list');
+            const modalTotal = document.getElementById('checkout-modal-total');
+            const qrImg = document.getElementById('qr-image');
+            let total = 0;
+            modalList.innerHTML = cart.map(item => {
+                total += item.price;
+                return `<div class="flex justify-between text-[11px] italic border-b border-white/5 pb-1"><span class="text-gray-400">${item.name}</span><span class="text-cyan-400 font-cyber">฿${item.price.toLocaleString()}</span></div>`;
+            }).join('');
+            modalTotal.innerText = `฿${total.toLocaleString()}`;
+            // Dynamic QR Code generation
+            qrImg.src = `https://promptpay.io/0994055624/${total}.png`; 
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckout() { document.getElementById('checkout-modal').classList.add('hidden'); }
+
+        function confirmPayment() {
+            let itemList = cart.map((item, index) => `${index + 1}. ${item.name}`).join('\n');
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            let message = `สวัสดีครับ I HAVE SPU!\nแจ้งชำระเงินยอด ฿${total.toLocaleString()}\n\nรายการสินค้า:\n${itemList}`;
+            window.open(`https://line.me/ti/p/A8znMX7QdZ?text=${encodeURIComponent(message)}`, '_blank');
+            cart = []; updateCartUI(); closeCheckout(); toggleCart();
+        }
+    </script>
+</body>
+</html>
